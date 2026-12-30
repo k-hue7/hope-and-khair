@@ -1,17 +1,19 @@
-// Preserve the Lovable/TanStack project while exporting a static SPA for GitHub Pages.
+// Static single-page deployment for GitHub Pages; preserve the original Lovable app.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
-  vite: {
-    base: "/hope-and-khair/",
-  },
+  nitro: false,
   tanstackStart: {
     server: { entry: "server" },
     spa: {
       enabled: true,
+      prerender: {
+        outputPath: "/index.html",
+        crawlLinks: false,
+      },
     },
   },
-  nitro: {
-    preset: "github-pages",
+  vite: {
+    base: "/hope-and-khair/",
   },
 });
